@@ -1,0 +1,7 @@
+services:
+  motor-calculo:
+    build: .
+    image: motor-calculo:latest
+    # El modulo pide a, b y c por teclado (Scanner): se mantiene la entrada interactiva
+    stdin_open: true
+    tty: true

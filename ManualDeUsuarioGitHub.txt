@@ -1,0 +1,19 @@
+//En este manual se detallan todas las consideraciones para quienes deseen probar o implementar el modulo piloto del proyecto
+
+//Requisitos previos
+1- Tener instalado el JDK (Java Development Kit) version 17 o superior
+2- Tener instalado Git
+3- Tener instalado Docker Desktop (opcional, solo si se desea ejecutar el modulo dentro de un contenedor)
+4- Tener una cuenta de GitHub con acceso de lectura al repositorio plataforma-riesgo-crediticio
+5- (Opcional) Tener instalado un IDE como IntelliJ IDEA, Eclipse o VS Code con extension de Java
+
+//Notas importantes
+1- La version estable del modulo piloto siempre se encuentra en la rama main; los cambios en desarrollo se integran primero en la rama develop
+2- Cada vez que se hace push a develop o se aprueba un Pull Request hacia main, se ejecutan automaticamente los workflows de GitHub Actions definidos en .github/workflows/ (ci.yml para Integracion Continua, cd-dev.yml y cd-prod.yml para Despliegue Continuo)
+3- Para ejecutar el modulo localmente sin Docker, desde la raiz del repositorio:
+     javac -d build/classes src/main/java/ecuacionsegundogradomain/Main.java
+     java -cp build/classes ecuacionsegundogradomain.Main
+4- Para ejecutar el modulo dentro de un contenedor Docker (no requiere tener Java instalado en el equipo):
+     docker compose up --build
+5- Toda incidencia, mejora o error detectado debe registrarse como un Issue en la pestaña "Issues" del repositorio antes de integrarse a main, siguiendo la convencion establecida en el Anexo E del documento del proyecto
+6- Los Pull Requests de develop hacia main deben pasar primero por el workflow de Integracion Continua (CI); solo si este finaliza en verde se procede con la revision y el merge
