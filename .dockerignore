@@ -1,0 +1,11 @@
+# Solo src/ y test/ son necesarios para construir la imagen
+.git
+.github
+build/
+dist/
+*.class
+*.docx
+*.pptx
+*.mp4
+LABORATORIO_02/
+LABORATORIO_SEMANA_05/

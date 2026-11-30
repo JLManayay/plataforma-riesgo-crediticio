@@ -29,3 +29,6 @@ jobs:
             test/EcuacionSegundoGradoTest.java
           java -ea -cp build/classes \
             ecuacionsegundogradomain.EcuacionSegundoGradoTest
+
+      - name: Validar build de la imagen Docker
+        run: docker build -t motor-calculo:${{ github.sha }} .
